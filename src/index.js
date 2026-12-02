@@ -19,7 +19,7 @@ if (process.env.NODE_ENV !== 'production') {
 
 const app = createApp({
   mailer: createResendMailer(process.env.RESEND_API_KEY),
-  mailFrom: `"La Colongette Antsirabe" <${process.env.MAIL_FROM}>`,
+  mailFrom: `"Hôtel Le Royal Palace Antsirabe" <${process.env.MAIL_FROM}>`,
   mailTo: process.env.MAIL_TO,
   corsOrigins,
 })

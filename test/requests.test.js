@@ -79,9 +79,11 @@ test('valid contact request is sent with visitor as Reply-To', async () => {
     assert.equal(server.sent[0].replyTo, 'jean@example.com')
     assert.equal(server.sent[0].to, 'owner@example.com')
     assert.match(server.sent[0].html, /Bonjour/)
-    assert.match(server.sent[0].html, /La Colongette/)
+    assert.match(server.sent[0].html, /Hôtel Le Royal Palace Antsirabe/)
+    assert.doesNotMatch(server.sent[0].html, /Colongette/)
     assert.doesNotMatch(server.sent[0].html, /Vezo/)
-    assert.match(server.sent[0].html, /background:#1f5a3d/)
+    assert.match(server.sent[0].html, /background:#c9a961/)
+    assert.doesNotMatch(server.sent[0].html, /#1f5a3d|#75a987|#eef5f0/)
   } finally {
     await server.close()
   }
