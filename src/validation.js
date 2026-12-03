@@ -73,6 +73,16 @@ const validators = {
     }
   },
 
+  spa(data) {
+    return {
+      name: cleanText(data.name, 'Nom', { max: 100 }),
+      email: cleanEmail(data.email),
+      phone: cleanPhone(data.phone),
+      treatment: cleanText(data.treatment, 'Soin souhaité', { max: 120 }),
+      duration: cleanText(data.duration, 'Durée', { max: 40 }),
+    }
+  },
+
   event(data) {
     return {
       name: cleanText(data.name, 'Nom', { max: 100 }),

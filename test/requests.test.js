@@ -59,6 +59,18 @@ const validReservation = {
   },
 }
 
+const validSpaRequest = {
+  type: 'spa',
+  page: '/contact',
+  data: {
+    name: 'Sophie',
+    email: 'sophie@example.com',
+    phone: '+261 34 00 000 00',
+    treatment: 'Massage aux pierres chaudes',
+    duration: '75 min',
+  },
+}
+
 test('health endpoint responds ok', async () => {
   const server = await startServer()
   try {
@@ -140,6 +152,34 @@ test('valid reservation is sent', async () => {
     assert.equal(result.status, 201)
     assert.match(server.sent[0].subject, /10\/12\/2026/)
     assert.match(server.sent[0].html, /Chambre souhaitée/)
+  } finally {
+    await server.close()
+  }
+})
+
+test('valid spa request includes the selected treatment in the email', async () => {
+  const server = await startServer()
+  try {
+    const result = await post(server.url, validSpaRequest)
+    assert.equal(result.status, 201)
+    assert.match(server.sent[0].subject, /Massage aux pierres chaudes/)
+    assert.match(server.sent[0].html, /Soin souhaité/)
+    assert.match(server.sent[0].html, /Massage aux pierres chaudes/)
+    assert.match(server.sent[0].text, /Durée : 75 min/)
+  } finally {
+    await server.close()
+  }
+})
+
+test('spa request without a treatment is rejected without sending', async () => {
+  const server = await startServer()
+  try {
+    const result = await post(server.url, {
+      ...validSpaRequest,
+      data: { ...validSpaRequest.data, treatment: '' },
+    })
+    assert.equal(result.status, 400)
+    assert.equal(server.sent.length, 0)
   } finally {
     await server.close()
   }
