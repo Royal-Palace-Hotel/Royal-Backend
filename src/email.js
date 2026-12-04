@@ -37,6 +37,17 @@ const TEMPLATES = {
     subject: ({ name, checkIn, checkOut }) =>
       `Demande de réservation de ${name} (${formatDate(checkIn)} au ${formatDate(checkOut)})`,
   },
+  spa: {
+    title: 'Nouvelle demande de réservation d’un soin spa',
+    fields: [
+      ['name', 'Nom'],
+      ['email', 'E-mail'],
+      ['phone', 'Téléphone'],
+      ['treatment', 'Soin souhaité'],
+      ['duration', 'Durée'],
+    ],
+    subject: ({ name, treatment }) => `Demande de soin spa « ${treatment} » de ${name}`,
+  },
   event: {
     title: 'Nouvelle demande de devis',
     fields: [
